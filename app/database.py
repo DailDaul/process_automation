@@ -24,6 +24,10 @@ def get_engine():
 
 
 def get_db():
+    # В тестовом режиме всегда создаем новое соединение, чтобы избежать ResourceClosedError
+    if current_app.config.get('TESTING'):
+        return get_engine().connect()
+    
     if 'db_conn' not in g:
         g.db_conn = get_engine().connect()
     return g.db_conn
