@@ -3,6 +3,7 @@ import tempfile
 
 import pytest
 from sqlalchemy import text
+from app.database import get_engine
 
 from app import create_app
 from app.database import get_db
@@ -34,17 +35,18 @@ def client(app):
 def query(app, sql, params=None):
     """Выполнить SQL в контексте приложения и вернуть первую колонку первой строки."""
     with app.app_context():
-        return get_db().execute(text(sql), params or {}).scalar_one()
+        # Используем connect() для одноразового запроса
+        with get_engine().connect() as conn:
+            result = conn.execute(text(sql), params or {}).scalar_one()
+            return result
 
 
 def exec_sql(app, sql, params=None):
     """Выполнить SQL в контексте приложения (для INSERT/UPDATE/DELETE)."""
-    from app.database import get_engine
-    from sqlalchemy import text
     with app.app_context():
+        # Используем begin() для автоматического коммита
         with get_engine().begin() as conn:
             conn.execute(text(sql), params or {})
-
 
 def register(client, *, login, password="secret123",
              username="Тест", phone="+70000000000", email=None):
