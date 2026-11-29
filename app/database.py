@@ -162,7 +162,9 @@ def _seed_reference_data(connection):
 
 
 def init_database(app):
-    app.teardown_appcontext(close_db)
+    if not app.config.get('TESTING'):
+        app.teardown_appcontext(close_db)
+    
     with app.app_context():
         schema_path = Path(app.root_path).parent / 'database' / 'schema.sql'
         if not schema_path.exists():
