@@ -139,6 +139,9 @@ def _seed_reference_data(connection):
         "(3,'MU-CD-003','Open Road',1,3,'2024-03-01','Энергичная подборка композиций для долгих поездок.','')"
     )
     connection.exec_driver_sql(
+        "UPDATE products SET is_featured = 1 WHERE product_id = 1"
+    )
+    connection.exec_driver_sql(
         "INSERT OR IGNORE INTO product_performances(product_id,performance_id,disc_number,track_number,track_title,duration_seconds) VALUES "
         "(1,1,1,1,'First Light',228),(2,2,1,1,'Ночной этюд',305),(3,3,1,1,'Open Road',194)"
     )

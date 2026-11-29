@@ -44,7 +44,7 @@ def index():
         "JOIN media_types m ON m.media_type_id=p.media_type_id "
         "LEFT JOIN product_prices pr ON pr.product_id=p.product_id AND pr.valid_to IS NULL "
         "LEFT JOIN v_product_stock s ON s.product_id=p.product_id "
-        "WHERE p.is_active=1 ORDER BY p.product_id LIMIT 3"
+        "WHERE p.is_active=1 AND p.is_featured=1 ORDER BY p.product_id LIMIT 3"
     )).mappings().all()
     
     return render_template('index.html', featured=featured, visits=visits)

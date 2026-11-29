@@ -243,6 +243,8 @@ CREATE TABLE products (
     cover_image TEXT,
     is_active INTEGER NOT NULL DEFAULT 1
         CHECK (is_active IN (0, 1)),
+    is_featured INTEGER NOT NULL DEFAULT 0
+        CHECK (is_featured IN (0, 1)),
     UNIQUE (manufacturer_company_id, catalog_number),
     FOREIGN KEY (media_type_id) REFERENCES media_types(media_type_id) ON DELETE RESTRICT,
     FOREIGN KEY (manufacturer_company_id) REFERENCES manufacturers(company_id) ON DELETE RESTRICT
