@@ -18,7 +18,14 @@ def app():
         "SECRET_KEY": "test-secret",
         "DATABASE_URL": f"sqlite:///{db_path}",
     })
+    
+    # --- ВАЖНОЕ ИСПРАВЛЕНИЕ ---
+    # Отключаем закрытие БД после каждого запроса в тестах
+    application.teardown_appcontext_funcs.clear() 
+    # --------------------------
+    
     yield application
+    
     from app import database
     database._engines.clear()
     try:
@@ -26,11 +33,9 @@ def app():
     except OSError:
         pass
 
-
 @pytest.fixture()
 def client(app):
     return app.test_client()
-
 
 def query(app, sql, params=None):
     """Выполнить SQL в контексте приложения и вернуть первую колонку первой строки."""
@@ -40,11 +45,10 @@ def query(app, sql, params=None):
             result = conn.execute(text(sql), params or {}).scalar_one()
             return result
 
-
 def exec_sql(app, sql, params=None):
-    """Выполнить SQL в контексте приложения (для INSERT/UPDATE/DELETE)."""
     with app.app_context():
-        # Используем begin() для автоматического коммита
+        from app.database import get_engine
+        from sqlalchemy import text
         with get_engine().begin() as conn:
             conn.execute(text(sql), params or {})
 
