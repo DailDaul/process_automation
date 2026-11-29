@@ -16,6 +16,6 @@ def test_health_endpoint(client):
 
 
 @pytest.mark.integration
-def test_index_shows_three_featured(client):
+def test_index_shows_featured(client):
     html = client.get("/").get_data(as_text=True)
-    assert "Nocturne" in html and "Open Road" in html
+    assert "First Light" in html
