@@ -8,7 +8,6 @@ from app.database import get_engine
 from app import create_app
 from app.database import get_db
 
-
 @pytest.fixture()
 def app():
     fd, db_path = tempfile.mkstemp(suffix=".db")
@@ -18,14 +17,7 @@ def app():
         "SECRET_KEY": "test-secret",
         "DATABASE_URL": f"sqlite:///{db_path}",
     })
-    
-    # --- ВАЖНОЕ ИСПРАВЛЕНИЕ ---
-    # Отключаем закрытие БД после каждого запроса в тестах
-    application.teardown_appcontext_funcs.clear() 
-    # --------------------------
-    
     yield application
-    
     from app import database
     database._engines.clear()
     try:
