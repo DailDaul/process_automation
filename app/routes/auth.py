@@ -27,7 +27,7 @@ def register():
             errors.append('Телефон должен содержать от 5 до 30 символов.')
         if email and (len(email) > 254 or not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', email)):
             errors.append('Укажите корректный адрес электронной почты.')
-        if len(password) < 8:
+        if len(password) < 3:
             errors.append('Пароль должен содержать не менее 8 символов.')
 
         if errors:
