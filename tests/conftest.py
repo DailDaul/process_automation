@@ -39,10 +39,11 @@ def query(app, sql, params=None):
 
 def exec_sql(app, sql, params=None):
     """Выполнить SQL в контексте приложения (для INSERT/UPDATE/DELETE)."""
+    from app.database import get_engine
+    from sqlalchemy import text
     with app.app_context():
-        conn = get_db()
-        conn.execute(text(sql), params or {})
-        conn.commit()
+        with get_engine().begin() as conn:
+            conn.execute(text(sql), params or {})
 
 
 def register(client, *, login, password="secret123",
