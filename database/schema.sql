@@ -245,7 +245,8 @@ CREATE TABLE products (
         CHECK (is_active IN (0, 1)),
     UNIQUE (manufacturer_company_id, catalog_number),
     FOREIGN KEY (media_type_id) REFERENCES media_types(media_type_id) ON DELETE RESTRICT,
-    FOREIGN KEY (manufacturer_company_id) REFERENCES manufacturers(company_id) ON DELETE RESTRICT
+    FOREIGN KEY (manufacturer_company_id) REFERENCES manufacturers(company_id) ON DELETE RESTRICT,
+    is_new INTEGER DEFAULT 0
 );
 
 CREATE INDEX idx_products_title ON products(title);
